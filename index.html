@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Chat App - Firebase Auth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        /* TELA DE AUTENTICAÇÃO (LOGIN/CADASTRO) */
+        .auth-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            color: #075e54;
+            margin-bottom: 20px;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .auth-form input {
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .auth-form input:focus {
+            border-color: #075e54;
+        }
+
+        .auth-btn {
+            background-color: #00a884;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .auth-btn:hover {
+            background-color: #075e54;
+        }
+
+        .toggle-auth {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .toggle-auth span {
+            color: #00a884;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* CONTAINER DO CHAT (Escondido por padrão: display: none) */
+        .chat-container {
+            display: none; 
+            width: 100%;
+            height: 100vh;
+            background-color: #ffffff;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* CABEÇALHO COM BOTÃO DE SAIR */
+        .chat-header {
+            background-color: #075e54;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .logout-btn {
+            background-color: transparent;
+            color: #ff4d4d;
+            border: 1px solid #ff4d4d;
+            padding: 6px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px 40px;
+            background-color: #efeae2;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 60%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .message .sender {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 4px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .message.sent {
+            background-color: #d9fdd3;
+            align-self: flex-end;
+            border-top-right-radius: 0;
+        }
+
+        .message.received {
+            background-color: #ffffff;
+            align-family: flex-start;
+            border-top-left-radius: 0;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 15px 30px;
+            background-color: #f0f2f5;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            transition: border 0.2s;
+            background-color: white;
+        }
+
+        .chat-input:focus {
+            border-color: #075e54;
+        }
+
+        .send-btn {
+            background-color: #00a884;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .send-btn:hover {
+            background-color: #075e54;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BOX DE AUTENTICAÇÃO -->
+    <div class="auth-container" id="authContainer">
+        <h2 id="authTitle">Entrar no Chat</h2>
+        <div class="auth-form">
+            <input type="email" id="authEmail" placeholder="Seu e-mail" required>
+            <input type="password" id="authPassword" placeholder="Sua senha (mín. 6 caracteres)" required>
+            <button id="authSubmitBtn" class="auth-btn">Entrar</button>
+        </div>
+        <div class="toggle-auth">
+            <p id="toggleText">Não tem uma conta? <span id="toggleAction">Cadastre-se</span></p>
+        </div>
+    </div>
+
+    <!-- CONTAINER DO CHAT -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <span>Sala de Chat do Gemini</span>
+            <button id="logoutBtn" class="logout-btn">Sair</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Digite uma mensagem..." autocomplete="off">
+            <button id="sendBtn" class="send-btn">Enviar</button>
+        </div>
+    </div>
+
+    <!-- IMPORTANDO O FIREBASE COMPLETO -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        // Importando o Auth
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // Suas configurações do Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyD5lTW7mB94AJ3NY0bkO3kHQYdVRpuo8K8",
+            authDomain: "chatmj.firebaseapp.com",
+            projectId: "chatmj",
+            storageBucket: "chatmj.firebasestorage.app",
+            messagingSenderId: "574816575611",
+            appId: "1:574816575611:web:5bebd5c8e7bb852fb342de",
+            measurementId: "G-CF6BVLCMHX"
+        };
+
+        // Inicializações
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Elementos da Interface
+        const authContainer = document.getElementById('authContainer');
+        const chatContainer = document.getElementById('chatContainer');
+        const authTitle = document.getElementById('authTitle');
+        const authEmail = document.getElementById('authEmail');
+        const authPassword = document.getElementById('authPassword');
+        const authSubmitBtn = document.getElementById('authSubmitBtn');
+        const toggleAction = document.getElementById('toggleAction');
+        const toggleText = document.getElementById('toggleText');
+
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        let isLoginMode = true; // Controla se a tela está em modo de Login ou Cadastro
+        let currentUserEmail = ""; // Guarda o e-mail do usuário logado
+
+        // Alternar entre tela de Login e Cadastro
+        toggleAction.addEventListener('click', () => {
+            isLoginMode = !isLoginMode;
+            if (isLoginMode) {
+                authTitle.textContent = "Entrar no Chat";
+                authSubmitBtn.textContent = "Entrar";
+                toggleText.innerHTML = `Não tem uma conta? <span id="toggleAction">Cadastre-se</span>`;
+            } else {
+                authTitle.textContent = "Criar Nova Conta";
+                authSubmitBtn.textContent = "Cadastrar";
+                toggleText.innerHTML = `Já tem uma conta? <span id="toggleAction">Faça Login</span>`;
+            }
+            // Reatribui o evento após reescrever o HTML interno
+            document.getElementById('toggleAction').addEventListener('click', arguments.callee);
+        });
+
+        // Ação de Cadastrar ou Logar
+        authSubmitBtn.addEventListener('click', async () => {
+            const email = authEmail.value.trim();
+            const password = authPassword.value;
+
+            if (!email || !password) {
+                alert("Preencha todos os campos!");
+                return;
+            }
+
+            try {
+                if (isLoginMode) {
+                    // Fazer Login
+                    await signInWithEmailAndPassword(auth, email, password);
+                } else {
+                    // Fazer Cadastro
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    alert("Conta criada com sucesso!");
+                }
+                // Limpa campos de login
+                authEmail.value = "";
+                authPassword.value = "";
+            } catch (error) {
+                alert("Erro: " + error.message);
+            }
+        });
+
+        // Monitorar Estado do Usuário (Saber se está logado ou não)
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Usuário está logado
+                currentUserEmail = user.email;
+                authContainer.style.display = "none";
+                chatContainer.style.display = "flex";
+                carregarMensagens(); // Inicia o carregamento em tempo real
+            } else {
+                // Usuário deslogado
+                authContainer.style.display = "block";
+                chatContainer.style.display = "none";
+                chatMessages.innerHTML = ""; // Limpa a tela
+            }
+        });
+
+        // Botão Sair
+        logoutBtn.addEventListener('click', () => {
+            signOut(auth);
+        });
+
+        // --- SISTEMA DE CHAT REFORMULADO ---
+
+        function renderMessage(text, senderId) {
+            const messageElement = document.createElement('div');
+            const type = (senderId === currentUserEmail) ? 'sent' : 'received';
+            messageElement.classList.add('message', type);
+
+            const senderSpan = document.createElement('span');
+            senderSpan.classList.add('sender');
+            senderSpan.textContent = senderId === currentUserEmail ? "Você" : senderId;
+            
+            const textNode = document.createTextNode(text);
+
+            messageElement.appendChild(senderSpan);
+            messageElement.appendChild(textNode);
+            chatMessages.appendChild(messageElement);
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const messageText = chatInput.value.trim();
+            if (messageText === '') return;
+
+            try {
+                chatInput.value = '';
+                await addDoc(collection(db, "messages"), {
+                    text: messageText,
+                    senderId: currentUserEmail, // Envia o e-mail do usuário como ID
+                    timestamp: serverTimestamp()
+                });
+            } catch (error) {
+                console.error("Erro ao enviar: ", error);
+            }
+        }
+
+        let unsubscribe = null;
+        function carregarMensagens() {
+            // Se já houver um ouvinte rodando, cancela ele primeiro para evitar duplicações
+            if (unsubscribe) unsubscribe();
+
+            const q = query(collection(db, "messages"), orderBy("timestamp", "asc"));
+            unsubscribe = onSnapshot(q, (snapshot) => {
+                chatMessages.innerHTML = '';
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    if (data.text) {
+                        renderMessage(data.text, data.senderId);
+                    }
+                });
+            });
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
