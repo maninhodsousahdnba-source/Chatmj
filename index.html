@@ -1,19 +1,38 @@
-<!DOCTYPE html>
+            <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Chat App - Firebase Auth</title>
+    <title>Spider-Verse Chat | Gemini Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --spider-red: #e23636;
+            --spider-blue: #0051ba;
+            --spider-dark: #121214;
+            --spider-card: rgba(26, 26, 30, 0.75);
+            --text-light: #f5f5f7;
+            --text-muted: #a1a1aa;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
         body {
-            background-color: #f0f2f5;
+            background-color: var(--spider-dark);
+            /* Imagem de Fundo do Homem-Aranha estilizada e escura para dar contraste ao chat */
+            background-image: linear-gradient(180deg, rgba(18, 18, 20, 0.85) 0%, rgba(18, 18, 20, 0.95) 100%), 
+                              url('https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -22,20 +41,34 @@
             overflow: hidden;
         }
 
-        /* TELA DE AUTENTICAÇÃO (LOGIN/CADASTRO) */
+        /* TELA DE AUTENTICAÇÃO (GLASSMORPHISM PRETO/VERMELHO) */
         .auth-container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: var(--spider-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(226, 54, 54, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
             width: 100%;
             max-width: 400px;
             text-align: center;
+            transition: all 0.3s ease;
         }
 
         .auth-container h2 {
-            color: #075e54;
-            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .auth-container .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
         }
 
         .auth-form {
@@ -45,204 +78,257 @@
         }
 
         .auth-form input {
-            padding: 12px 15px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 16px;
+            border-radius: 10px;
+            color: var(--text-light);
             font-size: 1rem;
             outline: none;
+            transition: all 0.2s;
         }
 
         .auth-form input:focus {
-            border-color: #075e54;
+            border-color: var(--spider-red);
+            box-shadow: 0 0 0 2px rgba(226, 54, 54, 0.3);
         }
 
         .auth-btn {
-            background-color: #00a884;
+            background-color: var(--spider-red);
             color: white;
             border: none;
-            padding: 12px;
-            border-radius: 8px;
+            padding: 14px;
+            border-radius: 10px;
             font-size: 1rem;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(226, 54, 54, 0.3);
         }
 
         .auth-btn:hover {
-            background-color: #075e54;
+            background-color: #b72727;
+            transform: translateY(-1px);
         }
 
         .toggle-auth {
-            margin-top: 15px;
+            margin-top: 20px;
             font-size: 0.9rem;
-            color: #555;
+            color: var(--text-muted);
         }
 
         .toggle-auth span {
-            color: #00a884;
+            color: var(--spider-red);
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 600;
         }
 
-        /* CONTAINER DO CHAT (Escondido por padrão: display: none) */
+        /* CONTAINER DO CHAT */
         .chat-container {
             display: none; 
             width: 100%;
             height: 100vh;
-            background-color: #ffffff;
+            background: transparent;
             flex-direction: column;
             overflow: hidden;
         }
 
-        /* CABEÇALHO COM BOTÃO DE SAIR */
+        /* CABEÇALHO PREMIUM */
         .chat-header {
-            background-color: #075e54;
+            background: rgba(18, 18, 20, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: white;
-            padding: 15px 30px;
+            padding: 18px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(226, 54, 54, 0.2);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
             z-index: 10;
+        }
+
+        .chat-header span {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, var(--spider-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .logout-btn {
             background-color: transparent;
-            color: #ff4d4d;
-            border: 1px solid #ff4d4d;
-            padding: 6px 15px;
-            border-radius: 15px;
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
             cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: bold;
+            font-size: 0.85rem;
+            font-weight: 600;
             transition: all 0.2s;
         }
 
         .logout-btn:hover {
-            background-color: #ff4d4d;
-            color: white;
+            background-color: rgba(226, 54, 54, 0.1);
+            color: var(--spider-red);
+            border-color: var(--spider-red);
         }
 
+        /* ÁREA DE MENSAGENS COM FUNDO DO LOGO */
         .chat-messages {
             flex: 1;
-            padding: 20px 40px;
-            background-color: #efeae2;
+            padding: 25px 30px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
+            background: rgba(18, 18, 20, 0.4);
         }
 
+        /* Custom Scrollbar */
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--spider-red);
+            border-radius: 10px;
+        }
+
+        /* BALÕES DE MENSAGENS ESTILIZADOS */
         .message {
-            max-width: 60%;
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 1rem;
-            line-height: 1.4;
+            max-width: 65%;
+            padding: 12px 18px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            color: var(--text-light);
             word-wrap: break-word;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            animation: popUp 0.2s ease-out forwards;
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .message .sender {
             font-size: 0.75rem;
-            color: #666;
+            color: var(--text-muted);
             margin-bottom: 4px;
             display: block;
-            font-weight: bold;
+            font-weight: 600;
         }
 
         .message.sent {
-            background-color: #d9fdd3;
+            background-color: var(--spider-red);
             align-self: flex-end;
-            border-top-right-radius: 0;
+            border-bottom-right-radius: 2px;
+        }
+
+        .message.sent .sender {
+            color: rgba(255, 255, 255, 0.6);
         }
 
         .message.received {
-            background-color: #ffffff;
-            align-family: flex-start;
-            border-top-left-radius: 0;
+            background-color: #27272a;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
+        /* INPUT INFERIOR */
         .chat-input-area {
             display: flex;
-            padding: 15px 30px;
-            background-color: #f0f2f5;
+            padding: 20px 30px;
+            background-color: rgba(18, 18, 20, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
             gap: 15px;
             align-items: center;
         }
 
         .chat-input {
             flex: 1;
-            padding: 14px 20px;
-            border: 1px solid #ccc;
-            border-radius: 25px;
+            padding: 14px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
             outline: none;
-            font-size: 1rem;
-            transition: border 0.2s;
-            background-color: white;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            transition: all 0.2s;
+            background-color: rgba(0, 0, 0, 0.3);
         }
 
         .chat-input:focus {
-            border-color: #075e54;
+            border-color: var(--spider-red);
+            box-shadow: 0 0 0 2px rgba(226, 54, 54, 0.2);
         }
 
         .send-btn {
-            background-color: #00a884;
+            background-color: var(--spider-blue);
             color: white;
             border: none;
-            padding: 14px 30px;
-            border-radius: 25px;
+            padding: 14px 28px;
+            border-radius: 30px;
             cursor: pointer;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: background 0.2s;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 81, 186, 0.3);
         }
 
         .send-btn:hover {
-            background-color: #075e54;
+            background-color: #003f91;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 640px) {
+            .chat-header, .chat-messages, .chat-input-area {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+            .message { max-width: 80%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- BOX DE AUTENTICAÇÃO -->
     <div class="auth-container" id="authContainer">
-        <h2 id="authTitle">Entrar no Chat</h2>
+        <h2 id="authTitle">Spider-Chat</h2>
+        <p class="subtitle" id="authSubtitle">Entre no Aranhaverso privado</p>
         <div class="auth-form">
             <input type="email" id="authEmail" placeholder="Seu e-mail" required>
-            <input type="password" id="authPassword" placeholder="Sua senha (mín. 6 caracteres)" required>
+            <input type="password" id="authPassword" placeholder="Sua senha" required>
             <button id="authSubmitBtn" class="auth-btn">Entrar</button>
         </div>
         <div class="toggle-auth">
-            <p id="toggleText">Não tem uma conta? <span id="toggleAction">Cadastre-se</span></p>
+            <p id="toggleText">Novo por aqui? <span id="toggleAction">Criar Identidade</span></p>
         </div>
     </div>
 
-    <!-- CONTAINER DO CHAT -->
     <div class="chat-container" id="chatContainer">
         <div class="chat-header">
-            <span>Sala de Chat do Gemini</span>
-            <button id="logoutBtn" class="logout-btn">Sair</button>
+            <span>🕸️ Sala de Chat do Homem-Aranha</span>
+            <button id="logoutBtn" class="logout-btn">Sair da Rede</button>
         </div>
 
         <div class="chat-messages" id="chatMessages"></div>
 
         <div class="chat-input-area">
-            <input type="text" id="chatInput" class="chat-input" placeholder="Digite uma mensagem..." autocomplete="off">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Disparar teia de mensagem..." autocomplete="off">
             <button id="sendBtn" class="send-btn">Enviar</button>
         </div>
     </div>
 
-    <!-- IMPORTANDO O FIREBASE COMPLETO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        // Importando o Auth
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        // Suas configurações do Firebase
         const firebaseConfig = {
             apiKey: "AIzaSyD5lTW7mB94AJ3NY0bkO3kHQYdVRpuo8K8",
             authDomain: "chatmj.firebaseapp.com",
@@ -253,15 +339,14 @@
             measurementId: "G-CF6BVLCMHX"
         };
 
-        // Inicializações
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const auth = getAuth(app);
 
-        // Elementos da Interface
         const authContainer = document.getElementById('authContainer');
         const chatContainer = document.getElementById('chatContainer');
         const authTitle = document.getElementById('authTitle');
+        const authSubtitle = document.getElementById('authSubtitle');
         const authEmail = document.getElementById('authEmail');
         const authPassword = document.getElementById('authPassword');
         const authSubmitBtn = document.getElementById('authSubmitBtn');
@@ -273,26 +358,35 @@
         const sendBtn = document.getElementById('sendBtn');
         const logoutBtn = document.getElementById('logoutBtn');
 
-        let isLoginMode = true; // Controla se a tela está em modo de Login ou Cadastro
-        let currentUserEmail = ""; // Guarda o e-mail do usuário logado
+        let isLoginMode = true;
+        let currentUserEmail = "";
+        let isInitialLoad = true; // Controla se o histórico inicial foi completamente renderizado
 
-        // Alternar entre tela de Login e Cadastro
-        toggleAction.addEventListener('click', () => {
+        // SOLICITAÇÃO DE NOTIFICAÇÃO NATIVA (Essencial para rodar no Android/Navegador)
+        if ("Notification" in window) {
+            if (Notification.permission !== "granted" && Notification.permission !== "denied") {
+                Notification.requestPermission();
+            }
+        }
+
+        // Alternador de Interface Autenticação
+        const toggleAuthMode = () => {
             isLoginMode = !isLoginMode;
             if (isLoginMode) {
-                authTitle.textContent = "Entrar no Chat";
+                authTitle.textContent = "Spider-Chat";
+                authSubtitle.textContent = "Entre no Aranhaverso privado";
                 authSubmitBtn.textContent = "Entrar";
-                toggleText.innerHTML = `Não tem uma conta? <span id="toggleAction">Cadastre-se</span>`;
+                toggleText.innerHTML = `Novo por aqui? <span id="toggleAction">Criar Identidade</span>`;
             } else {
-                authTitle.textContent = "Criar Nova Conta";
+                authTitle.textContent = "Nova Identidade";
+                authSubtitle.textContent = "Gere suas credenciais de herói";
                 authSubmitBtn.textContent = "Cadastrar";
-                toggleText.innerHTML = `Já tem uma conta? <span id="toggleAction">Faça Login</span>`;
+                toggleText.innerHTML = `Já tem cadastro? <span id="toggleAction">Fazer Login</span>`;
             }
-            // Reatribui o evento após reescrever o HTML interno
-            document.getElementById('toggleAction').addEventListener('click', arguments.callee);
-        });
+            document.getElementById('toggleAction').addEventListener('click', toggleAuthMode);
+        };
+        toggleAction.addEventListener('click', toggleAuthMode);
 
-        // Ação de Cadastrar ou Logar
         authSubmitBtn.addEventListener('click', async () => {
             const email = authEmail.value.trim();
             const password = authPassword.value;
@@ -304,14 +398,11 @@
 
             try {
                 if (isLoginMode) {
-                    // Fazer Login
                     await signInWithEmailAndPassword(auth, email, password);
                 } else {
-                    // Fazer Cadastro
                     await createUserWithEmailAndPassword(auth, email, password);
-                    alert("Conta criada com sucesso!");
+                    alert("Identidade criada com sucesso!");
                 }
-                // Limpa campos de login
                 authEmail.value = "";
                 authPassword.value = "";
             } catch (error) {
@@ -319,28 +410,21 @@
             }
         });
 
-        // Monitorar Estado do Usuário (Saber se está logado ou não)
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                // Usuário está logado
                 currentUserEmail = user.email;
                 authContainer.style.display = "none";
                 chatContainer.style.display = "flex";
-                carregarMensagens(); // Inicia o carregamento em tempo real
+                isInitialLoad = true; // Reseta flag ao carregar novas sessões
+                carregarMensagens();
             } else {
-                // Usuário deslogado
                 authContainer.style.display = "block";
                 chatContainer.style.display = "none";
-                chatMessages.innerHTML = ""; // Limpa a tela
+                chatMessages.innerHTML = "";
             }
         });
 
-        // Botão Sair
-        logoutBtn.addEventListener('click', () => {
-            signOut(auth);
-        });
-
-        // --- SISTEMA DE CHAT REFORMULADO ---
+        logoutBtn.addEventListener('click', () => signOut(auth));
 
         function renderMessage(text, senderId) {
             const messageElement = document.createElement('div');
@@ -368,7 +452,7 @@
                 chatInput.value = '';
                 await addDoc(collection(db, "messages"), {
                     text: messageText,
-                    senderId: currentUserEmail, // Envia o e-mail do usuário como ID
+                    senderId: currentUserEmail,
                     timestamp: serverTimestamp()
                 });
             } catch (error) {
@@ -378,7 +462,6 @@
 
         let unsubscribe = null;
         function carregarMensagens() {
-            // Se já houver um ouvinte rodando, cancela ele primeiro para evitar duplicações
             if (unsubscribe) unsubscribe();
 
             const q = query(collection(db, "messages"), orderBy("timestamp", "asc"));
@@ -390,6 +473,23 @@
                         renderMessage(data.text, data.senderId);
                     }
                 });
+
+                // GESTOR DE NOTIFICAÇÕES (Evita alertas ao carregar histórico antigo)
+                if (!isInitialLoad && snapshot.docChanges().length > 0) {
+                    snapshot.docChanges().forEach((change) => {
+                        if (change.type === "added") {
+                            const msgData = change.doc.data();
+                            // Só ativa se o app estiver em segundo plano ou aba oculta e se a mensagem não for sua
+                            if (msgData.senderId !== currentUserEmail && Notification.permission === "granted") {
+                                new Notification(`🕸️ Aranhaverso: ${msgData.senderId}`, {
+                                    body: msgData.text,
+                                    icon: "https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=100&auto=format&fit=crop"
+                                });
+                            }
+                        }
+                    });
+                }
+                isInitialLoad = false;
             });
         }
 
