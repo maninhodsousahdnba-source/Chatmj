@@ -1,20 +1,20 @@
-            <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spider-Verse Chat | Gemini Edition</title>
+    <title>Mundial 2026 Chat | Edição Verde-Amarela</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --spider-red: #e23636;
-            --spider-blue: #0051ba;
-            --spider-dark: #121214;
-            --spider-card: rgba(26, 26, 30, 0.75);
-            --text-light: #f5f5f7;
-            --text-muted: #a1a1aa;
+            --wc-green: #00875a;
+            --wc-gold: #f4b400;
+            --wc-dark: #061f14;
+            --wc-card: rgba(10, 39, 26, 0.85);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
         }
 
         * {
@@ -26,10 +26,10 @@
         }
 
         body {
-            background-color: var(--spider-dark);
-            /* Imagem de Fundo do Homem-Aranha estilizada e escura para dar contraste ao chat */
-            background-image: linear-gradient(180deg, rgba(18, 18, 20, 0.85) 0%, rgba(18, 18, 20, 0.95) 100%), 
-                              url('https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=1000&auto=format&fit=crop');
+            background-color: var(--wc-dark);
+            /* Fundo temático com estádio iluminado para a Copa do Mundo de 2026 */
+            background-image: linear-gradient(180deg, rgba(6, 31, 20, 0.85) 0%, rgba(6, 31, 20, 0.95) 100%), 
+                              url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1200&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -41,15 +41,15 @@
             overflow: hidden;
         }
 
-        /* TELA DE AUTENTICAÇÃO (GLASSMORPHISM PRETO/VERMELHO) */
+        /* TELA DE AUTENTICAÇÃO ESTILO PASSAPORTE DA COPA */
         .auth-container {
-            background: var(--spider-card);
+            background: var(--wc-card);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             padding: 40px;
             border-radius: 20px;
-            border: 1px solid rgba(226, 54, 54, 0.2);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(244, 180, 0, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
             width: 100%;
             max-width: 400px;
             text-align: center;
@@ -63,6 +63,9 @@
             margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 1px;
+            background: linear-gradient(to right, #fff, var(--wc-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .auth-container .subtitle {
@@ -89,27 +92,27 @@
         }
 
         .auth-form input:focus {
-            border-color: var(--spider-red);
-            box-shadow: 0 0 0 2px rgba(226, 54, 54, 0.3);
+            border-color: var(--wc-gold);
+            box-shadow: 0 0 0 2px rgba(244, 180, 0, 0.3);
         }
 
         .auth-btn {
-            background-color: var(--spider-red);
-            color: white;
+            background-color: var(--wc-gold);
+            color: #000;
             border: none;
             padding: 14px;
             border-radius: 10px;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             transition: all 0.2s;
-            box-shadow: 0 4px 15px rgba(226, 54, 54, 0.3);
+            box-shadow: 0 4px 15px rgba(244, 180, 0, 0.3);
         }
 
         .auth-btn:hover {
-            background-color: #b72727;
+            background-color: #dfa400;
             transform: translateY(-1px);
         }
 
@@ -120,7 +123,7 @@
         }
 
         .toggle-auth span {
-            color: var(--spider-red);
+            color: var(--wc-gold);
             cursor: pointer;
             font-weight: 600;
         }
@@ -135,9 +138,9 @@
             overflow: hidden;
         }
 
-        /* CABEÇALHO PREMIUM */
+        /* CABEÇALHO DA TORCIDA */
         .chat-header {
-            background: rgba(18, 18, 20, 0.8);
+            background: rgba(6, 31, 20, 0.95);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             color: white;
@@ -145,8 +148,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(226, 54, 54, 0.2);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border-bottom: 2px solid var(--wc-gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
             z-index: 10;
         }
 
@@ -155,7 +158,7 @@
             font-size: 1.2rem;
             letter-spacing: 0.5px;
             text-transform: uppercase;
-            background: linear-gradient(to right, #fff, var(--spider-red));
+            background: linear-gradient(to right, #fff, var(--wc-gold));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -173,12 +176,12 @@
         }
 
         .logout-btn:hover {
-            background-color: rgba(226, 54, 54, 0.1);
-            color: var(--spider-red);
-            border-color: var(--spider-red);
+            background-color: rgba(244, 180, 0, 0.1);
+            color: var(--wc-gold);
+            border-color: var(--wc-gold);
         }
 
-        /* ÁREA DE MENSAGENS COM FUNDO DO LOGO */
+        /* CAMPO DE MENSAGENS COM ESTILO GRAMADO ESCURO */
         .chat-messages {
             flex: 1;
             padding: 25px 30px;
@@ -186,7 +189,7 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
-            background: rgba(18, 18, 20, 0.4);
+            background: rgba(6, 25, 17, 0.5);
         }
 
         /* Custom Scrollbar */
@@ -194,11 +197,11 @@
             width: 5px;
         }
         .chat-messages::-webkit-scrollbar-thumb {
-            background: var(--spider-red);
+            background: var(--wc-green);
             border-radius: 10px;
         }
 
-        /* BALÕES DE MENSAGENS ESTILIZADOS */
+        /* BALÕES DE MENSAGEM */
         .message {
             max-width: 65%;
             padding: 12px 18px;
@@ -207,7 +210,7 @@
             line-height: 1.45;
             color: var(--text-light);
             word-wrap: break-word;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
             animation: popUp 0.2s ease-out forwards;
         }
 
@@ -218,24 +221,24 @@
 
         .message .sender {
             font-size: 0.75rem;
-            color: var(--text-muted);
+            color: var(--wc-gold);
             margin-bottom: 4px;
             display: block;
             font-weight: 600;
         }
 
         .message.sent {
-            background-color: var(--spider-red);
+            background-color: var(--wc-green);
             align-self: flex-end;
             border-bottom-right-radius: 2px;
         }
 
         .message.sent .sender {
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.7);
         }
 
         .message.received {
-            background-color: #27272a;
+            background-color: #162e24;
             align-self: flex-start;
             border-bottom-left-radius: 2px;
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -245,8 +248,8 @@
         .chat-input-area {
             display: flex;
             padding: 20px 30px;
-            background-color: rgba(18, 18, 20, 0.9);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: #051a11;
+            border-top: 1px solid rgba(244, 180, 0, 0.1);
             gap: 15px;
             align-items: center;
         }
@@ -260,16 +263,16 @@
             font-size: 0.95rem;
             color: var(--text-light);
             transition: all 0.2s;
-            background-color: rgba(0, 0, 0, 0.3);
+            background-color: rgba(0, 0, 0, 0.4);
         }
 
         .chat-input:focus {
-            border-color: var(--spider-red);
-            box-shadow: 0 0 0 2px rgba(226, 54, 54, 0.2);
+            border-color: var(--wc-green);
+            box-shadow: 0 0 0 2px rgba(0, 135, 90, 0.3);
         }
 
         .send-btn {
-            background-color: var(--spider-blue);
+            background-color: var(--wc-green);
             color: white;
             border: none;
             padding: 14px 28px;
@@ -278,11 +281,11 @@
             font-weight: 600;
             font-size: 0.95rem;
             transition: all 0.2s;
-            box-shadow: 0 4px 12px rgba(0, 81, 186, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 135, 90, 0.3);
         }
 
         .send-btn:hover {
-            background-color: #003f91;
+            background-color: #006e49;
             transform: translateY(-1px);
         }
 
@@ -298,28 +301,28 @@
 <body>
 
     <div class="auth-container" id="authContainer">
-        <h2 id="authTitle">Spider-Chat</h2>
-        <p class="subtitle" id="authSubtitle">Entre no Aranhaverso privado</p>
+        <h2 id="authTitle">Mundial 2026</h2>
+        <p class="subtitle" id="authSubtitle">Entre na maior conversa de futebol do mundo</p>
         <div class="auth-form">
-            <input type="email" id="authEmail" placeholder="Seu e-mail" required>
-            <input type="password" id="authPassword" placeholder="Sua senha" required>
-            <button id="authSubmitBtn" class="auth-btn">Entrar</button>
+            <input type="email" id="authEmail" placeholder="Seu e-mail de torcedor" required>
+            <input type="password" id="authPassword" placeholder="Sua senha de acesso" required>
+            <button id="authSubmitBtn" class="auth-btn">Entrar no Estádio</button>
         </div>
         <div class="toggle-auth">
-            <p id="toggleText">Novo por aqui? <span id="toggleAction">Criar Identidade</span></p>
+            <p id="toggleText">Novo torcedor? <span id="toggleAction">Criar Credencial</span></p>
         </div>
     </div>
 
     <div class="chat-container" id="chatContainer">
         <div class="chat-header">
-            <span>🕸️ Sala de Chat do Homem-Aranha</span>
-            <button id="logoutBtn" class="logout-btn">Sair da Rede</button>
+            <span>🏆 Arquibancada Digital - Copa 2026</span>
+            <button id="logoutBtn" class="logout-btn">Sair do Debate</button>
         </div>
 
         <div class="chat-messages" id="chatMessages"></div>
 
         <div class="chat-input-area">
-            <input type="text" id="chatInput" class="chat-input" placeholder="Disparar teia de mensagem..." autocomplete="off">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Envie seu comentário sobre a rodada..." autocomplete="off">
             <button id="sendBtn" class="send-btn">Enviar</button>
         </div>
     </div>
@@ -360,26 +363,27 @@
 
         let isLoginMode = true;
         let currentUserEmail = "";
-        let isInitialLoad = true; // Controla se o histórico inicial foi completamente renderizado
+        let isInitialLoad = true;
 
-        // SOLICITAÇÃO DE NOTIFICAÇÃO NATIVA (Essencial para rodar no Android/Navegador)
+        // API de Áudio nativa para disparar sinal sonoro de notificação
+        const notificationSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-600.wav');
+
         if ("Notification" in window) {
             if (Notification.permission !== "granted" && Notification.permission !== "denied") {
                 Notification.requestPermission();
             }
         }
 
-        // Alternador de Interface Autenticação
         const toggleAuthMode = () => {
             isLoginMode = !isLoginMode;
             if (isLoginMode) {
-                authTitle.textContent = "Spider-Chat";
-                authSubtitle.textContent = "Entre no Aranhaverso privado";
-                authSubmitBtn.textContent = "Entrar";
-                toggleText.innerHTML = `Novo por aqui? <span id="toggleAction">Criar Identidade</span>`;
+                authTitle.textContent = "Mundial 2026";
+                authSubtitle.textContent = "Entre na maior conversa de futebol do mundo";
+                authSubmitBtn.textContent = "Entrar no Estádio";
+                toggleText.innerHTML = `Novo torcedor? <span id="toggleAction">Criar Credencial</span>`;
             } else {
-                authTitle.textContent = "Nova Identidade";
-                authSubtitle.textContent = "Gere suas credenciais de herói";
+                authTitle.textContent = "Nova Credencial";
+                authSubtitle.textContent = "Crie seu passaporte para o chat";
                 authSubmitBtn.textContent = "Cadastrar";
                 toggleText.innerHTML = `Já tem cadastro? <span id="toggleAction">Fazer Login</span>`;
             }
@@ -401,7 +405,7 @@
                     await signInWithEmailAndPassword(auth, email, password);
                 } else {
                     await createUserWithEmailAndPassword(auth, email, password);
-                    alert("Identidade criada com sucesso!");
+                    alert("Credencial gerada com sucesso!");
                 }
                 authEmail.value = "";
                 authPassword.value = "";
@@ -415,7 +419,7 @@
                 currentUserEmail = user.email;
                 authContainer.style.display = "none";
                 chatContainer.style.display = "flex";
-                isInitialLoad = true; // Reseta flag ao carregar novas sessões
+                isInitialLoad = true;
                 carregarMensagens();
             } else {
                 authContainer.style.display = "block";
@@ -474,17 +478,25 @@
                     }
                 });
 
-                // GESTOR DE NOTIFICAÇÕES (Evita alertas ao carregar histórico antigo)
+                // GESTOR DE NOTIFICAÇÕES EM TEMPO REAL
                 if (!isInitialLoad && snapshot.docChanges().length > 0) {
                     snapshot.docChanges().forEach((change) => {
                         if (change.type === "added") {
                             const msgData = change.doc.data();
-                            // Só ativa se o app estiver em segundo plano ou aba oculta e se a mensagem não for sua
-                            if (msgData.senderId !== currentUserEmail && Notification.permission === "granted") {
-                                new Notification(`🕸️ Aranhaverso: ${msgData.senderId}`, {
-                                    body: msgData.text,
-                                    icon: "https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=100&auto=format&fit=crop"
-                                });
+                            
+                            // Dispara se o remetente for outro torcedor conectado
+                            if (msgData.senderId !== currentUserEmail) {
+                                
+                                // 1. Tenta reproduzir efeito sonoro discreto
+                                notificationSound.play().catch(e => console.log("Áudio aguardando interação do usuário."));
+
+                                // 2. Dispara a notificação de Banner do Sistema Operacional / Navegador
+                                if (Notification.permission === "granted") {
+                                    new Notification(`🏆 Gol no Chat! de ${msgData.senderId}`, {
+                                        body: msgData.text,
+                                        icon: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=100"
+                                    });
+                                }
                             }
                         }
                     });
